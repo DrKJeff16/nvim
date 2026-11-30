@@ -119,6 +119,7 @@ function M.setup(commands, verbose)
 
   vim.filetype.add({
     extension = { el = 'lisp', h = 'c', sh = 'bash' },
+    pattern = { ['.*/hypr/.*%.conf'] = 'hyprlang' },
     filename = {
       ['.clangd'] = 'yaml',
       ['.github/CODEOWNERS'] = 'codeowners',
