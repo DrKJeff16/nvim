@@ -16,10 +16,10 @@ return { ---@type LazySpec
           { name = 'Check Plugins', action = 'Lazy check', section = 'lazy.nvim' },
         },
         {
-          { name = 'Menu', action = 'Project', section = 'project.nvim' },
-          { name = 'Recents', action = 'Project recents', section = 'project.nvim' },
-          { name = 'New', action = 'Project add', section = 'project.nvim' },
-          { name = 'History', action = 'Project history', section = 'project.nvim' },
+          { name = 'Project Menu', action = 'Project', section = 'project.nvim' },
+          { name = 'Recent Projects', action = 'Project recents', section = 'project.nvim' },
+          { name = 'New Project', action = 'Project add', section = 'project.nvim' },
+          { name = 'View Historyfile', action = 'Project history', section = 'project.nvim' },
         },
         {
           { name = 'Stats', action = 'Triforce profile stats', section = 'triforce.nvim' },
@@ -37,7 +37,7 @@ return { ---@type LazySpec
         },
       },
       query_updaters = 'abcdefghijklmnopqrstuvwxyz0123456789_-.',
-      silent = false,
+      silent = true,
     })
   end,
 }
