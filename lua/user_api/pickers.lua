@@ -132,6 +132,7 @@ function M.run()
   end
 
   local keys = vim.tbl_keys(pickers) --[[@as string[]\]]
+  table.sort(keys)
   vim.ui.select(keys, { prompt = 'Select The Desired Picker' }, function(item) ---@param item string
     if not (item and vim.list_contains(keys, item)) then
       return
