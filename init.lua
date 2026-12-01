@@ -10,6 +10,8 @@ function _G.notify_inspect(...)
       selection = 'nil'
     elseif not vim.list_contains({ 'string', 'number', 'boolean' }, type(selection)) then
       selection = vim.inspect(selection, { indent = '', newline = ' ' })
+    else
+      selection = tostring(selection)
     end
 
     txt = ('%s%s%s'):format(txt, i == 1 and '' or '\n', selection)

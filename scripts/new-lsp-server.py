@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Create a new Neovim LSP server config file."""
 
-import os
 import sys
 from argparse import ArgumentParser, Namespace
-from os.path import expanduser, isdir, isfile, realpath
+from os.path import realpath
 from re import Pattern, compile
 from typing import Any
 
@@ -25,13 +23,37 @@ class ArgData:
 
 
 def error(*msg, sep: str = " ", end: str = "\n", flush: bool = False) -> None:
-    """Print message to stderr."""
+    r"""
+    Print message to stderr.
+
+    Parameters
+    ----------
+    *msg
+        All the data to print.
+    sep : str, optional, default=" "
+        The separator substring between elements in the ``msg`` list.
+    end : str, optional, default="\n"
+        The ending substring when all data from ``msg`` has been processed.
+    flush : bool, optional, default=False
+        Whether to flush the output stream or not.
+    """
     if msg:
         print(*msg, sep=sep, end=end, flush=flush, file=sys.stderr)
 
 
 def die(code: int = 0, *msg, **kwargs) -> None:
-    """Exit with a given code, and print a message if supplied."""
+    """
+    Exit with a given code, and print a message if supplied.
+
+    Parameters
+    ----------
+    code : int, optional, default=0
+        The exit code to terminate the program with.
+    *msg
+        Any data to print.
+    **kwargs
+        Additional options.
+    """
     if msg:
         sep: str = kwargs.get("sep", " ")
         end: str = kwargs.get("end", "\n")
@@ -44,8 +66,22 @@ def die(code: int = 0, *msg, **kwargs) -> None:
     sys.exit(code)
 
 
-def copy_file_to_path(path: str) -> bool:
-    """Copy the template file to the specified path."""
+def copy_file_to_path(path: str, verbose: bool = False) -> bool:
+    """
+    Copy the template file to the specified path.
+
+    Parameters
+    ----------
+    path : str
+        The target path to copy the template to.
+    verbose : bool, optional, default=False
+        Indicates whether verbose mode is enabled or not.
+
+    Returns
+    -------
+    bool
+        Whether the copying was successful or not.
+    """
     path = realpath(f"{PREFIX}/{path}").rstrip(".")
 
     pattern: Pattern[str] = compile(path)
@@ -59,11 +95,28 @@ def copy_file_to_path(path: str) -> bool:
     with open(path, "w") as file:
         file.write(data)
 
+    if verbose:
+        print(f"Created file: {path}")
+
     return True
 
 
 def make_args(spec: list[ArgData]) -> tuple[ArgumentParser, Namespace]:
-    """Create the argparse parser."""
+    """
+    Create the argparse parser.
+
+    Parameters
+    ----------
+    spec : list[ArgData]
+        The ``ArgData`` list for expansion.
+
+    Returns
+    -------
+    ArgumentParser
+        The ``argparse.ArgumentParser`` object.
+    Namespace
+        The ``argparse.Namespace`` object.
+    """
     parser = ArgumentParser(
         prog="new-lsp-servec.py", description="Create a new lsp server configuration"
     )
@@ -75,8 +128,15 @@ def make_args(spec: list[ArgData]) -> tuple[ArgumentParser, Namespace]:
 
 
 def main() -> int:
-    """Execute main workflow."""
-    parser, ns = make_args(
+    """
+    Execute main workflow.
+
+    Returns
+    -------
+    int
+        The exit code for the program.
+    """
+    _, ns = make_args(
         [
             ArgData(
                 args=["name"],
@@ -111,7 +171,7 @@ def main() -> int:
     edit: bool = ns.edit
     name: str = ns.name[0] if isinstance(ns.name, list) else ns.name
 
-    copy_file_to_path(name)
+    copy_file_to_path(name, verbose)
 
     return 0 if not edit else 1
 
