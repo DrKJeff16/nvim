@@ -142,6 +142,7 @@
 ---@field smart_paste? LazySpecImport
 ---@field smoothcursor? LazySpecImport
 ---@field snacks? LazySpecImport
+---@field snippet_picker? LazySpecImport
 ---@field startuptime? LazySpecImport
 ---@field styler? LazySpecImport
 ---@field stylua? LazySpecImport
@@ -313,6 +314,7 @@
 ---@field smart_paste? boolean
 ---@field smoothcursor? boolean
 ---@field snacks? boolean
+---@field snippet_picker? boolean
 ---@field startuptime? boolean
 ---@field styler? boolean
 ---@field stylua? boolean

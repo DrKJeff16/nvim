@@ -127,7 +127,7 @@ _G.BLINK_SOURCES = {} ---@type string[]
 ---@param opts { cmdline: boolean }| { terminal: boolean }
 ---@return string[] sources
 ---@overload fun(): sources: string[]
-_G.BUtil.gen_sources = function(opts)
+function _G.BUtil.gen_sources(opts)
   opts = opts or {}
 
   _G.BLINK_SOURCES = {}
@@ -167,7 +167,84 @@ return { ---@type LazySpec[]
     build = User.check.executable('make') and 'make install_jsregexp' or false,
     dependencies = { 'rafamadriz/friendly-snippets' },
     config = function()
-      require('luasnip').setup()
+      local LS = require('luasnip')
+      local Types = require('luasnip.util.types')
+      local NodeUtil = require('luasnip.nodes.util')
+      LS.setup({
+        parser_nested_assembler = function(_, snippetNode)
+          local function sel(snip, no_move, dry_run)
+            if dry_run then
+              return
+            end
+            snip:focus()
+            snip:subtree_set_rgrav(true)
+            snip.mark:set_rgravs(false, true)
+
+            if not no_move then
+              require('luasnip.util.feedkeys').feedkeys_insert('<Esc>')
+              NodeUtil.select_node(snip)
+            end
+          end
+
+          local original_extmarks_valid = snippetNode.extmarks_valid
+          function snippetNode:extmarks_valid()
+            return true
+          end
+
+          function snippetNode:init_dry_run_active(dry_run)
+            if dry_run and dry_run.active[self] == nil then
+              dry_run.active[self] = self.active
+            end
+          end
+
+          function snippetNode:is_active(dry_run)
+            return (not dry_run and self.active) or (dry_run and dry_run.active[self])
+          end
+
+          function snippetNode:jump_into(dir, no_move, dry_run)
+            self:init_dry_run_active(dry_run)
+            if self:is_active(dry_run) then
+              if dir == 1 then
+                self:input_leave(no_move, dry_run)
+                return self.next:jump_into(dir, no_move, dry_run)
+              end
+              sel(self, no_move, dry_run)
+              return self
+            end
+
+            self:input_enter(no_move, dry_run)
+            if dir == 1 then
+              sel(self, no_move, dry_run)
+              return self
+            end
+            return self.inner_last:jump_into(dir, no_move, dry_run)
+          end
+
+          function snippetNode:jump_from(dir, no_move, dry_run)
+            if dir == 1 then
+              return original_extmarks_valid(snippetNode) and self.inner_first:jump_into(dir, no_move, dry_run)
+                or self.next:jump_into(dir, no_move, dry_run)
+            end
+
+            self:input_leave(no_move, dry_run)
+            return self.prev:jump_into(dir, no_move, dry_run)
+          end
+          return snippetNode
+        end,
+        ext_opts = {
+          [Types.choiceNode] = { active = { virt_text = { { '●', 'GruvboxOrange' } } } },
+          [Types.insertNode] = { active = { virt_text = { { '●', 'GruvboxBlue' } } } },
+        },
+        snip_env = {
+          s = function(...)
+            table.insert(getfenv(2).ls_file_snippets, LS.s(...))
+          end,
+          parse = function(...)
+            table.insert(getfenv(2).ls_file_snippets, LS.parser.parse_snippet(...))
+          end,
+        },
+      })
+
       require('luasnip.loaders.from_vscode').lazy_load()
     end,
   },
@@ -208,7 +285,7 @@ return { ---@type LazySpec[]
           ['<C-k>'] = { 'show_signature', 'hide_signature', 'fallback' },
           ['<CR>'] = {
             function(cmp)
-              return cmp.is_active() and cmp.accept() or false
+              return (cmp.is_menu_visible() and cmp.is_active()) and cmp.accept() or false
             end,
             'fallback',
           },
@@ -306,6 +383,7 @@ return { ---@type LazySpec[]
                   end,
                 },
               },
+              padding = { 2, 2 },
               treesitter = { 'lua', 'markdown' },
             },
             enabled = true,
@@ -349,9 +427,32 @@ return { ---@type LazySpec[]
           },
         },
         cmdline = {
-          enabled = false,
+          enabled = true,
           keymap = {
             preset = 'cmdline',
+            ['<A-0>'] = { accept_nth(0), 'fallback' },
+            ['<A-1>'] = { accept_nth(1), 'fallback' },
+            ['<A-2>'] = { accept_nth(2), 'fallback' },
+            ['<A-3>'] = { accept_nth(3), 'fallback' },
+            ['<A-4>'] = { accept_nth(4), 'fallback' },
+            ['<A-5>'] = { accept_nth(5), 'fallback' },
+            ['<A-6>'] = { accept_nth(6), 'fallback' },
+            ['<A-7>'] = { accept_nth(7), 'fallback' },
+            ['<A-8>'] = { accept_nth(8), 'fallback' },
+            ['<A-9>'] = { accept_nth(9), 'fallback' },
+            ['<CR>'] = {
+              function(cmp)
+                return (cmp.is_active() and cmp.is_menu_visible()) and cmp.accept() or false
+              end,
+              'fallback',
+            },
+            ['<C-Space>'] = {
+              function(cmp)
+                return cmp.is_visible() and cmp.hide()
+                  or cmp.show({ providers = _G.BUtil.gen_sources({ cmdline = true }) })
+              end,
+              'fallback',
+            },
             ['<S-Tab>'] = {
               function(cmp)
                 if not cmp.is_menu_visible() and User.util.has_words_before() then
