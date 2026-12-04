@@ -61,6 +61,7 @@
 ---@field hoversplit? LazySpecImport
 ---@field ibl? LazySpecImport
 ---@field image? LazySpecImport
+---@field ipynb? LazySpecImport
 ---@field lastplace? LazySpecImport
 ---@field local_session? LazySpecImport
 ---@field log_highlight? LazySpecImport
@@ -233,6 +234,7 @@
 ---@field hoversplit? boolean
 ---@field ibl? boolean
 ---@field image? boolean
+---@field ipynb? boolean
 ---@field lastplace? boolean
 ---@field local_session? boolean
 ---@field log_highlight? boolean
