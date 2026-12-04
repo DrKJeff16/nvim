@@ -16,123 +16,19 @@ local function accept_nth(idx)
 end
 
 ---@class BUtil
-_G.BUtil = {}
+local BUtil = {}
 
-function _G.BUtil.gen_providers()
-  _G.BLINK_PROVIDERS = { ---@type table<string, blink.cmp.SourceProviderConfigPartial>
-    cmdline = { module = 'blink.cmp.sources.cmdline' },
-    snippets = { max_items = 5, module = 'blink.cmp.sources.snippets', score_offset = -75 },
-    buffer = {
-      max_items = 5,
-      opts = {
-        enable_in_ex_commands = false,
-        get_bufnrs = function() ---@return integer[]
-          return vim
-            .iter(vim.api.nvim_list_wins())
-            :map(function(win) ---@param win integer
-              return vim.api.nvim_win_get_buf(win) ---@diagnostic disable-line:missing-return-value
-            end)
-            :filter(function(bufnr) ---@param bufnr integer
-              return vim.bo[bufnr].buftype ~= 'nofile'
-            end)
-            :totable()
-        end,
-        get_search_bufnrs = function() ---@return integer[]
-          return { vim.api.nvim_get_current_buf() }
-        end,
-        max_async_buffer_size = 200000,
-        max_sync_buffer_size = 20000,
-        max_total_buffer_size = 500000,
-        retention_order = { 'focused', 'visible', 'recency', 'largest' },
-        use_cache = true,
-      },
-      score_offset = -70,
-      ---@param ctx blink.cmp.Context
-      ---@param items blink.cmp.CompletionItem[]
-      transform_items = function(ctx, items)
-        local keyword = ctx.get_keyword()
-        if not (keyword:match('^%l') or keyword:match('^%u')) then
-          return items
-        end
-
-        local seen, out = {}, {} ---@type table<string, boolean>, blink.cmp.CompletionItem[]
-        for _, item in ipairs(items) do
-          if item.insertText and item.insertText:match(keyword:match('^%l') and '^%u%l+$' or '^%l+$') then
-            local text = (keyword:match('^%u') ~= nil and string.upper or string.lower)(item.insertText:sub(1, 1))
-              .. item.insertText:sub(2)
-            item.insertText, item.label = text, text
-          end
-          if not seen[item.insertText] then
-            seen[item.insertText] = true
-            table.insert(out, item)
-          end
-        end
-        return out
-      end,
-    },
-    path = {
-      module = 'blink.cmp.sources.path',
-      name = 'Path',
-      opts = {
-        get_cwd = function()
-          return (vim.uv or vim.loop).cwd() or vim.fn.getcwd()
-        end,
-        ignore_root_slash = false,
-        label_trailing_slash = true,
-        show_hidden_files_by_default = true,
-        trailing_slash = false,
-      },
-      score_offset = 50,
-    },
-    lazydev = { module = 'lazydev.integrations.blink', name = 'LazyDev', score_offset = 100 },
-    lsp = { module = 'blink.cmp.sources.lsp', name = 'LSP', score_offset = 80 },
-    orgmode = { name = 'Org', module = 'orgmode.org.autocompletion.blink' },
-    css_vars = {
-      module = 'css-vars.blink',
-      name = 'css-vars',
-      opts = { search_extensions = { '.js', '.ts', '.jsx', '.tsx' } },
-    },
-    sshconfig = { module = 'blink-cmp-sshconfig', name = 'SshConfig' },
-    git = {
-      enabled = function()
-        return vim.list_contains({ 'git', 'gitcommit', 'gitattributes', 'gitrebase' }, vim.bo.ft)
-      end,
-      module = 'blink-cmp-git',
-      name = 'Git',
-    },
-    conventional_commits = {
-      enabled = function()
-        return vim.bo.ft == 'gitcommit'
-      end,
-      module = 'blink-cmp-conventional-commits',
-      name = 'CC',
-      score_offset = 100,
-    },
-    env = {
-      module = 'blink-cmp-env',
-      name = 'Env',
-      opts = {
-        item_kind = require('blink.cmp.types').CompletionItemKind.Variable,
-        show_braces = false,
-        show_documentation_window = true,
-      },
-    },
-  }
-
-  return _G.BLINK_PROVIDERS
-end
-
-_G.BLINK_SOURCES = {} ---@type string[]
+local Sources = {} ---@type string[]
 
 ---@param opts { cmdline: boolean }| { terminal: boolean }
 ---@return string[] sources
 ---@overload fun(): sources: string[]
-function _G.BUtil.gen_sources(opts)
+function BUtil.gen_sources(opts)
   opts = opts or {}
 
-  _G.BLINK_SOURCES = {}
+  Sources = {}
   if opts.cmdline then
-    _G.BLINK_SOURCES = (function()
+    Sources = (function()
       local type = vim.fn.getcmdtype()
       local res = {} ---@type string[]
       if vim.list_contains({ '/', '?' }, type) then -- Search forward and backward
@@ -143,7 +39,7 @@ function _G.BUtil.gen_sources(opts)
       return res
     end)()
   elseif not opts.terminal then
-    _G.BLINK_SOURCES = {
+    Sources = {
       'lazydev',
       'lsp',
       'path',
@@ -157,7 +53,7 @@ function _G.BUtil.gen_sources(opts)
       'orgmode',
     } --[[@as string[]\]]
   end
-  return _G.BLINK_SOURCES
+  return Sources
 end
 
 return { ---@type LazySpec[]
@@ -259,7 +155,11 @@ return { ---@type LazySpec[]
     config = function()
       require('blink.cmp').setup({
         enabled = function()
-          return not vim.list_contains({ 'picker-prompt' }, vim.bo.ft)
+          return not vim.list_contains({
+            'picker-prompt',
+            'snacks_picker_input',
+            'TelescopePrompt',
+          }, vim.bo.ft)
         end,
         keymap = {
           preset = 'cmdline',
@@ -275,7 +175,7 @@ return { ---@type LazySpec[]
           ['<A-9>'] = { accept_nth(9), 'fallback' },
           ['<C-Space>'] = {
             function(cmp)
-              return cmp.is_visible() and cmp.hide() or cmp.show({ providers = _G.BUtil.gen_sources() })
+              return cmp.is_menu_visible() and cmp.hide() or cmp.show({ providers = BUtil.gen_sources() })
             end,
             'fallback',
           },
@@ -285,7 +185,7 @@ return { ---@type LazySpec[]
           ['<C-k>'] = { 'show_signature', 'hide_signature', 'fallback' },
           ['<CR>'] = {
             function(cmp)
-              return (cmp.is_menu_visible() and cmp.is_active()) and cmp.accept() or false
+              return cmp.is_menu_visible() and cmp.accept() or false
             end,
             'fallback',
           },
@@ -294,7 +194,7 @@ return { ---@type LazySpec[]
               return cmp.snippet_active() and cmp.snippet_backward()
                 or (
                   cmp.is_menu_visible() and cmp.select_prev()
-                  or (User.util.has_words_before() and cmp.show({ providers = _G.BUtil.gen_sources() }) or false)
+                  or (User.util.has_words_before() and cmp.show({ providers = BUtil.gen_sources() }) or false)
                 )
             end,
             'fallback',
@@ -304,7 +204,7 @@ return { ---@type LazySpec[]
               return cmp.snippet_active() and cmp.snippet_forward()
                 or (
                   cmp.is_menu_visible() and cmp.select_next()
-                  or (User.util.has_words_before() and cmp.show({ providers = _G.BUtil.gen_sources() }) or false)
+                  or (User.util.has_words_before() and cmp.show({ providers = BUtil.gen_sources() }) or false)
                 )
             end,
             'fallback',
@@ -394,8 +294,107 @@ return { ---@type LazySpec[]
           trigger = { show_in_snippet = true, show_on_trigger_character = true },
         },
         sources = {
-          default = _G.BUtil.gen_sources(),
-          providers = _G.BUtil.gen_providers(),
+          default = BUtil.gen_sources(),
+          providers = {
+            cmdline = { module = 'blink.cmp.sources.cmdline' },
+            snippets = { max_items = 5, module = 'blink.cmp.sources.snippets', score_offset = -75 },
+            buffer = {
+              max_items = 5,
+              opts = {
+                enable_in_ex_commands = false,
+                get_bufnrs = function() ---@return integer[]
+                  return vim
+                    .iter(vim.api.nvim_list_wins())
+                    :map(function(win) ---@param win integer
+                      return vim.api.nvim_win_get_buf(win) ---@diagnostic disable-line:missing-return-value
+                    end)
+                    :filter(function(bufnr) ---@param bufnr integer
+                      return vim.bo[bufnr].buftype ~= 'nofile'
+                    end)
+                    :totable()
+                end,
+                get_search_bufnrs = function() ---@return integer[]
+                  return { vim.api.nvim_get_current_buf() }
+                end,
+                max_async_buffer_size = 200000,
+                max_sync_buffer_size = 20000,
+                max_total_buffer_size = 500000,
+                retention_order = { 'focused', 'visible', 'recency', 'largest' },
+                use_cache = true,
+              },
+              score_offset = -70,
+              ---@param ctx blink.cmp.Context
+              ---@param items blink.cmp.CompletionItem[]
+              transform_items = function(ctx, items)
+                local keyword = ctx.get_keyword()
+                if not (keyword:match('^%l') or keyword:match('^%u')) then
+                  return items
+                end
+
+                local seen, out = {}, {} ---@type table<string, boolean>, blink.cmp.CompletionItem[]
+                for _, item in ipairs(items) do
+                  if item.insertText and item.insertText:match(keyword:match('^%l') and '^%u%l+$' or '^%l+$') then
+                    local text = (keyword:match('^%u') ~= nil and string.upper or string.lower)(
+                      item.insertText:sub(1, 1)
+                    ) .. item.insertText:sub(2)
+                    item.insertText, item.label = text, text
+                  end
+                  if not seen[item.insertText] then
+                    seen[item.insertText] = true
+                    table.insert(out, item)
+                  end
+                end
+                return out
+              end,
+            },
+            path = {
+              module = 'blink.cmp.sources.path',
+              name = 'Path',
+              opts = {
+                get_cwd = function()
+                  return (vim.uv or vim.loop).cwd() or vim.fn.getcwd()
+                end,
+                ignore_root_slash = false,
+                label_trailing_slash = true,
+                show_hidden_files_by_default = true,
+                trailing_slash = false,
+              },
+              score_offset = 50,
+            },
+            lazydev = { module = 'lazydev.integrations.blink', name = 'LazyDev', score_offset = 100 },
+            lsp = { module = 'blink.cmp.sources.lsp', name = 'LSP', score_offset = 80 },
+            orgmode = { name = 'Org', module = 'orgmode.org.autocompletion.blink' },
+            css_vars = {
+              module = 'css-vars.blink',
+              name = 'css-vars',
+              opts = { search_extensions = { '.js', '.ts', '.jsx', '.tsx' } },
+            },
+            sshconfig = { module = 'blink-cmp-sshconfig', name = 'SshConfig' },
+            git = {
+              enabled = function()
+                return vim.list_contains({ 'git', 'gitcommit', 'gitattributes', 'gitrebase' }, vim.bo.ft)
+              end,
+              module = 'blink-cmp-git',
+              name = 'Git',
+            },
+            conventional_commits = {
+              enabled = function()
+                return vim.bo.ft == 'gitcommit'
+              end,
+              module = 'blink-cmp-conventional-commits',
+              name = 'CC',
+              score_offset = 100,
+            },
+            env = {
+              module = 'blink-cmp-env',
+              name = 'Env',
+              opts = {
+                item_kind = require('blink.cmp.types').CompletionItemKind.Variable,
+                show_braces = false,
+                show_documentation_window = true,
+              },
+            },
+          },
           transform_items = function(_, items)
             return items
           end,
@@ -442,45 +441,47 @@ return { ---@type LazySpec[]
             ['<A-9>'] = { accept_nth(9), 'fallback' },
             ['<CR>'] = {
               function(cmp)
-                return (cmp.is_active() and cmp.is_menu_visible()) and cmp.accept() or false
+                return cmp.is_menu_visible() and cmp.accept() or false
               end,
               'fallback',
             },
             ['<C-Space>'] = {
               function(cmp)
-                return cmp.is_visible() and cmp.hide()
-                  or cmp.show({ providers = _G.BUtil.gen_sources({ cmdline = true }) })
+                return cmp.is_menu_visible() and cmp.hide()
+                  or cmp.show({ providers = BUtil.gen_sources({ cmdline = true }) })
               end,
               'fallback',
             },
             ['<S-Tab>'] = {
               function(cmp)
-                if not cmp.is_menu_visible() and User.util.has_words_before() then
-                  return cmp.show({ providers = _G.BUtil.gen_sources({ cmdline = true }) })
-                end
-                if cmp.is_menu_visible() then
-                  return cmp.select_prev()
-                end
-                return false
+                return cmp.is_menu_visible() and cmp.select_prev({ auto_insert = true })
+                  or (
+                    (cmp.get_context() == nil or cmp.is_ghost_text_visible() or cmp.is_active())
+                      and cmp.show_and_insert({ providers = BUtil.gen_sources({ cmdline = true }) })
+                    or false
+                  )
               end,
               'fallback',
             },
             ['<Tab>'] = {
               function(cmp)
-                if not cmp.is_menu_visible() and User.util.has_words_before() then
-                  return cmp.show({ providers = _G.BUtil.gen_sources({ cmdline = true }) })
-                end
-                if cmp.is_menu_visible() then
-                  return cmp.select_next()
-                end
-                return false
+                return cmp.is_menu_visible() and cmp.select_next({ auto_insert = true })
+                  or (
+                    (cmp.get_context() == nil or cmp.is_ghost_text_visible() or cmp.is_active())
+                      and cmp.show_and_insert({ providers = BUtil.gen_sources({ cmdline = true }) })
+                    or false
+                  )
               end,
               'fallback',
             },
+            ['<C-n>'] = false,
+            ['<C-p>'] = false,
+            ['<Down>'] = false,
+            ['<End>'] = false,
+            ['<Home>'] = false,
             ['<Left>'] = false,
             ['<Right>'] = false,
             ['<Up>'] = false,
-            ['<Down>'] = false,
           },
         },
         term = { enabled = false },
