@@ -139,6 +139,7 @@ Config('lazy', {
   hoversplit = false,
   ibl = false,
   image = false,
+  ipynb = false,
   lastplace = true,
   local_session = false,
   log_highlight = false,
