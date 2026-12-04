@@ -130,6 +130,7 @@ Config('lazy', {
   git_hunk = false,
   git_inlinediff = false,
   git_lazygit = false,
+  git_neogit = false,
   git_rehunk = false,
   git_utils = false,
   goto_preview = false,
