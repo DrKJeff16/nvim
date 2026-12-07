@@ -219,6 +219,7 @@ Config('lazy', {
   smoothcursor = false,
   snacks = true,
   startuptime = true,
+  store = true,
   styler = false,
   stylua = false,
   syntax_codeowners = true,

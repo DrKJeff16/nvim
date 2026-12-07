@@ -145,6 +145,7 @@
 ---@field snacks? LazySpecImport
 ---@field snippet_picker? LazySpecImport
 ---@field startuptime? LazySpecImport
+---@field store? LazySpecImport
 ---@field styler? LazySpecImport
 ---@field stylua? LazySpecImport
 ---@field syntax_codeowners? LazySpecImport
@@ -318,6 +319,7 @@
 ---@field snacks? boolean
 ---@field snippet_picker? boolean
 ---@field startuptime? boolean
+---@field store? boolean
 ---@field styler? boolean
 ---@field stylua? boolean
 ---@field syntax_codeowners? boolean
