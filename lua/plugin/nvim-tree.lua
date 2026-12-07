@@ -37,7 +37,7 @@ return { ---@type LazySpec
               desc('', { buf = bufnr }),
             },
           },
-        }, bufnr)
+        }, { bufnr = bufnr })
       end,
       reload_on_bufenter = true,
       renderer = {

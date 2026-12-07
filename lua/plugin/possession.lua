@@ -24,7 +24,7 @@ return { ---@type LazySpec
         end
         for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
           if not visible_buffers[bufnr] then
-            pcall(vim.cmd.bdel, bufnr)
+            pcall(vim.cmd.bdelete, { args = { tostring(bufnr) } })
           end
         end
       end,
