@@ -17,6 +17,7 @@ return { ---@type LazySpec
         { path = Project.util.strip_slash('~/.config/fastfetch'), name = 'fastfetch Config' },
         { path = Project.util.strip_slash('~/.config/ghostty'), name = 'ghostty Config' },
       },
+      default_naming = 'dir',
       different_owners = { allow = true, notify = false },
       enable_autochdir = false,
       exclude_dirs = {
@@ -36,6 +37,7 @@ return { ---@type LazySpec
         '~/.tmux/*',
         '~/.wine64/*',
         '~/Desktop/*',
+        '~/Documents/',
         '~/Public/*',
         '~/Templates/*',
       },
