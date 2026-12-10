@@ -8,20 +8,6 @@ return { ---@type LazySpec
   end,
   config = function()
     local Conform = require('conform')
-
-    ---@param bufnr integer
-    ---@param ... string
-    ---@return string
-    local function first(bufnr, ...)
-      for i = 1, select('#', ...) do
-        local formatter = select(i, ...)
-        if Conform.get_formatter_info(formatter, bufnr).available then
-          return formatter
-        end
-      end
-      return select(1, ...)
-    end
-
     Conform.setup({
       default_format_opts = { lsp_format = 'fallback' },
       format_on_save = { timeout_ms = 500 },
@@ -37,9 +23,6 @@ return { ---@type LazySpec
         c = { 'clang-format', stop_after_first = true },
         cpp = { 'clang-format', stop_after_first = true },
         lua = { 'stylua', stop_after_first = true },
-        markdown = function(bufnr)
-          return { first(bufnr, 'markdown-toc', 'prettierd', 'prettier'), 'injected' }
-        end,
         python = function(bufnr)
           local fmts = { 'isort' }
           if Conform.get_formatter_info('ruff_format', bufnr).available then
