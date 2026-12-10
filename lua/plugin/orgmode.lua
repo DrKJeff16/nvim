@@ -5,7 +5,7 @@ local ORG_PFX = vim.fn.expand('~/.org')
 return { ---@type LazySpec[]
   {
     'nvim-orgmode/orgmode',
-    event = 'VeryLazy',
+    ft = { 'org' },
     version = false,
     config = function()
       require('orgmode').setup({

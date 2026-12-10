@@ -39,19 +39,20 @@ function BUtil.gen_sources(opts)
       return res
     end)()
   elseif not opts.terminal then
-    Sources = {
-      'lazydev',
-      'lsp',
-      'path',
-      'buffer',
-      'snippets',
-      'git',
-      'css_vars',
-      'conventional_commits',
-      'env',
-      'sshconfig',
-      'orgmode',
-    } --[[@as string[]\]]
+    Sources = { 'lazydev', 'lsp', 'path', 'buffer', 'snippets', 'env' } --[[@as string[]\]]
+
+    local ft = vim.bo.ft --[[@as string]]
+    if ft == 'org' then
+      vim.list_extend(Sources, { 'orgmode' })
+    elseif ft == 'sshconfig' then
+      vim.list_extend(Sources, { 'sshconfig' })
+    elseif ft == 'gitcommit' then
+      vim.list_extend(Sources, { 'git', 'conventional_commits' })
+    elseif vim.list_contains({ 'git', 'gitattributes', 'gitconfig', 'gitignore', 'gitrebase' }, ft) then
+      vim.list_extend(Sources, { 'git' })
+    elseif vim.list_contains({ 'html', 'css', 'less', 'scss' }, ft) then
+      vim.list_extend(Sources, { 'css_vars' })
+    end
   end
   return Sources
 end
