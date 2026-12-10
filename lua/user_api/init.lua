@@ -118,7 +118,7 @@ function M.setup(commands, verbose)
   make_timer()
 
   vim.filetype.add({
-    extension = { el = 'lisp', h = 'c', sh = 'bash' },
+    extension = { el = 'lisp', h = 'c', org = 'org', sh = 'bash' },
     pattern = { ['.*/hypr/.*%.conf'] = 'hyprlang' },
     filename = {
       ['.clangd'] = 'yaml',
