@@ -24,6 +24,7 @@ end
 
 return { ---@type LazySpec
   'folke/todo-comments.nvim',
+  dev = true,
   version = false,
   dependencies = { 'nvim-treesitter/nvim-treesitter' },
   cond = require('user_api').check.executable({ 'rg', 'tree-sitter' }) and not require('user_api').check.in_console(),
@@ -70,7 +71,7 @@ return { ---@type LazySpec
       },
       merge_keywords = true,
       search = {
-        args = { '--color=never', '--no-heading', '--with-filename', '--line-number', '--column' },
+        args = vim.split('--color=never --no-heading --with-filename --line-number --column', ' '),
         command = 'rg',
         pattern = [[\b(KEYWORDS):]],
       },
