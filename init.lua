@@ -210,6 +210,7 @@ Config('lazy', {
   refer = false,
   referencer = false,
   replua = false,
+  satellite = false,
   scope = true,
   screenkey = true,
   scrollbar = false,

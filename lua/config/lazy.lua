@@ -425,7 +425,7 @@ function M.get_default_toggles()
     referencer = false,
     replua = false,
     required = true,
-    satellite = true,
+    satellite = false,
     scope = true,
     screenkey = true,
     scrollbar = false,
