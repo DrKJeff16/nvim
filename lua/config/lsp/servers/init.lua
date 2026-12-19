@@ -45,8 +45,8 @@ local M = {
   ruby_lsp = server_load('ruby_lsp', 'ruby-lsp'),
   rust_analyzer = server_load('rust_analyzer', 'rust-analyzer'),
   systemd_lsp = server_load('systemd_lsp', 'systemd-lsp'),
-  taplo = server_load('taplo'),
   texlab = server_load('texlab'),
+  tombi = server_load('tombi'),
   vimls = server_load('vimls', 'vim-language-server'),
   yamlls = server_load('yamlls', 'yaml-language-server'),
 }
