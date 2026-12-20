@@ -253,6 +253,7 @@ function M.get_default_specs()
     which_colorscheme = make_import('which-colorscheme'),
     which_key = make_import('which-key'),
     window_picker = make_import('window-picker'),
+    witch_colors = make_import('witch-colors'),
     yanky = make_import('yanky'),
     zen_mode = make_import('zen-mode'),
   }
@@ -313,7 +314,7 @@ function M.get_default_toggles()
     code_runner = false,
     codedocs = false,
     color_skimer = false,
-    colorizer = true,
+    colorizer = false,
     colorschemes = true,
     conform = true,
     copy_python_path = true,
@@ -465,6 +466,7 @@ function M.get_default_toggles()
     which_colorscheme = true,
     which_key = true,
     window_picker = true,
+    witch_colors = true,
     yanky = false,
     zen_mode = false,
   }

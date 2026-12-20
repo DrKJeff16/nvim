@@ -42,8 +42,8 @@ require('user_api.opts').setup({
   fileignorecase = User.check.is_windows(),
   foldenable = false,
   foldmethod = 'manual',
-  fo = 'jlnopw/',
-  hlg = 'en',
+  formatoptions = 'jlnopw/',
+  helplang = 'en',
   hidden = true,
   hlsearch = true,
   ignorecase = false,
@@ -73,7 +73,7 @@ require('user_api.opts').setup({
   splitkeep = 'screen',
   splitright = true,
   switchbuf = 'usetab,uselast',
-  ts = 4,
+  tabstop = 4,
   title = true,
   wrap = false,
 }, false, true)
@@ -103,7 +103,7 @@ Config('lazy', {
   code_runner = false,
   codedocs = false,
   color_skimer = false,
-  colorizer = true,
+  colorizer = false,
   colorschemes = true,
   conform = true,
   copy_python_path = false,
@@ -287,5 +287,3 @@ if vim.fn.has('nvim-0.12') == 1 then
 end
 
 Config('lsp')
-
--- vim: set ts=2 sts=2 sw=2 et ai si sta:

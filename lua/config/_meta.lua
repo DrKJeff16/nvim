@@ -172,6 +172,7 @@
 ---@field which_colorscheme? LazySpecImport
 ---@field which_key? LazySpecImport
 ---@field window_picker? LazySpecImport
+---@field witch_colors? LazySpecImport
 ---@field yanky? LazySpecImport
 ---@field zen_mode? LazySpecImport
 
@@ -346,6 +347,7 @@
 ---@field which_colorscheme? boolean
 ---@field which_key? boolean
 ---@field window_picker? boolean
+---@field witch_colors? boolean
 ---@field yanky? boolean
 ---@field zen_mode? boolean
 

@@ -1,8 +1,9 @@
 ---@module 'lazy'
 return { ---@type LazySpec
   'catgoose/nvim-colorizer.lua',
-  version = false,
+  dev = true,
   event = 'BufReadPre',
+  version = false,
   config = function()
     require('colorizer').setup({
       buftypes = { '' },
@@ -26,17 +27,10 @@ return { ---@type LazySpec
           custom = {},
           hex = { aarrggbb = false, default = true, rgb = true, rgba = true, rrggbb = true, rrggbbaa = true },
           hsl = { enable = true },
-          names = {
-            camelcase = true,
-            custom = false,
-            enable = false,
-            lowercase = true,
-            strip_digits = false,
-            uppercase = true,
-          },
+          names = { enable = false },
           oklch = { enable = true },
           rgb = { enable = true },
-          sass = { enable = false, parsers = { css = true }, variable_pattern = '^%$([%w_-]+)' },
+          sass = { enable = false },
           tailwind = { enable = true, lsp = true, update_names = true },
           xterm = { enable = false },
         },
