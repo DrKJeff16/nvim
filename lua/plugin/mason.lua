@@ -2,7 +2,9 @@
 return { ---@type LazySpec[]
   {
     'mason-org/mason.nvim',
+    event = 'VeryLazy',
     version = false,
+    build = 'MasonUpdate',
     config = function()
       require('mason').setup({
         PATH = 'append',
@@ -10,7 +12,7 @@ return { ---@type LazySpec[]
         install_root_dir = vim.fs.joinpath(vim.fn.stdpath('data'), 'mason'),
         log_level = vim.log.levels.INFO,
         max_concurrent_installers = 4,
-        pip = { upgrade_pip = false, install_args = {} },
+        pip = { install_args = {}, upgrade_pip = false },
         providers = { 'mason.providers.registry-api', 'mason.providers.client' },
         registries = { 'github:mason-org/mason-registry' },
         ui = {

@@ -24,21 +24,7 @@ return { ---@type LazySpec
       splitview_winopts = { split = 'right' },
     },
     renderers = {},
-    vimdoc = {
-      arguments = {},
-      code_blocks = {},
-      headings = {},
-      highlight_groups = {},
-      horizontal_rules = {},
-      inline_codes = {},
-      keycodes = {},
-      modelines = {},
-      notes = {},
-      optionlinks = {},
-      taglinks = {},
-      tags = {},
-      urls = {},
-    },
+    vimdoc = {},
   },
 }
 -- vim: set ts=2 sts=2 sw=2 et ai si sta:
