@@ -4,7 +4,7 @@
 local validate = require('user_api.check.exists').validate
 
 ---@param t Types
----@return (fun(var: any): res: boolean)|(fun(var: any, multiple: boolean): res: boolean)
+---@return fun(var: any, multiple?: boolean): res: boolean
 local function type_fun(t)
   validate({ t = { t, { 'string' } } })
 
@@ -26,9 +26,8 @@ local function type_fun(t)
   assert(not ret, ('Invalid type `%s`'):format(t))
 
   ---@param var any
-  ---@param multiple boolean
+  ---@param multiple? boolean
   ---@return boolean res
-  ---@overload fun(var: any): res: boolean
   return function(var, multiple)
     validate({ multiple = { multiple, { 'boolean', 'nil' }, true } })
     if multiple == nil then
@@ -88,9 +87,8 @@ M.is_tbl = type_fun('table')
 ---i.e. _greater than or equal to `0` and a **whole number**_.
 --- ---
 ---@param var any Any data type to be checked if it's an integer
----@param multiple boolean Tell the integer you're checking for multiple values. (Default: `false`)
+---@param multiple? boolean Tell the integer you're checking for multiple values. (Default: `false`)
 ---@return boolean is_int
----@overload fun(var: any): is_int: boolean
 function M.is_int(var, multiple)
   validate({ multiple = { multiple, { 'boolean', 'nil' }, true } })
   if multiple == nil then
@@ -127,9 +125,8 @@ end
 ---**THIS FUNCTION IS NOT RECURSIVE!**
 --- ---
 ---@param data string|number|table
----@param multiple boolean
+---@param multiple? boolean
 ---@return boolean is_empty
----@overload fun(data: string|number|table): is_empty: boolean
 function M.empty(data, multiple)
   validate({
     data = { data, { 'string', 'table', 'number' } },
@@ -165,9 +162,8 @@ end
 ---@param num number The number to be checked
 ---@param low number The low limit
 ---@param high number The high limit
----@param eq { high?: boolean, low?: boolean } A table that defines how equalities will be made
+---@param eq? { high?: boolean, low?: boolean } A table that defines how equalities will be made
 ---@return boolean in_range
----@overload fun(num: number, low: number, high: number): in_range: boolean
 function M.num_range(num, low, high, eq)
   validate({
     num = { num, { 'number' } },

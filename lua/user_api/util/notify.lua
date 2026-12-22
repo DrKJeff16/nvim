@@ -62,11 +62,8 @@ M.Levels = {
 }
 
 ---@param msg string
----@param lvl NotifyLvl|0|1|2|3|4|5
----@param opts NotifyOpts
----@overload fun(msg: string)
----@overload fun(msg: string, lvl: NotifyLvl|0|1|2|3|4|5)
----@overload fun(msg: string, lvl: nil, opts: NotifyOpts)
+---@param lvl? NotifyLvl|0|1|2|3|4|5
+---@param opts? NotifyOpts
 function M.notify(msg, lvl, opts)
   validate({
     msg = { msg, { 'string' } },

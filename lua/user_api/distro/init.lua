@@ -36,8 +36,7 @@ setmetatable(M, {
   end,
 })
 
----@param verbose boolean
----@overload fun()
+---@param verbose? boolean
 function M.setup(verbose)
   validate({ verbose = { verbose, { 'boolean', 'nil' }, true } })
   if verbose == nil then

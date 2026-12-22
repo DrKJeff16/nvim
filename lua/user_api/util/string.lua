@@ -169,12 +169,9 @@ setmetatable(M, {
 })
 
 ---@param str string
----@param use_dot boolean
----@param triggers string[]
+---@param use_dot? boolean
+---@param triggers? string[]
 ---@return string new_str
----@overload fun(str: string): new_str: string
----@overload fun(str: string, use_dot: boolean): new_str: string
----@overload fun(str: string, use_dot: nil, triggers: string[]): new_str: string
 function M.capitalize(str, use_dot, triggers)
   require('user_api.check').validate({
     str = { str, { 'string' } },

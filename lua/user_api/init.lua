@@ -85,11 +85,8 @@ function M.disable_netrw()
   vim.g.loaded_netrwPlugin = 1
 end
 
----@param commands table<string, User.Commands.CmdSpec>
----@param verbose boolean
----@overload fun()
----@overload fun(commands: table<string, User.Commands.CmdSpec>)
----@overload fun(commands: nil, verbose: boolean)
+---@param commands? table<string, User.Commands.CmdSpec>
+---@param verbose? boolean
 function M.setup(commands, verbose)
   require('user_api.check').validate({
     commands = { commands, { 'table', 'nil' }, true },
@@ -103,7 +100,7 @@ function M.setup(commands, verbose)
   M.update.setup(verbose)
   M.opts.setup(nil, verbose)
   M.distro.setup(verbose)
-  M.config.neovide.setup(nil, nil, verbose)
+  M.config.neovide.setup({ verbose = verbose })
   M.pickers.setup(verbose)
 
   M.config.keymaps.set({
@@ -117,14 +114,13 @@ function M.setup(commands, verbose)
 
   make_timer()
 
-  vim.filetype.add({
-    extension = { el = 'lisp', h = 'c', org = 'org', sh = 'bash' },
-    pattern = { ['.*/hypr/.*%.conf'] = 'hyprlang', ['.*/%.github/CODEOWNERS'] = 'codeowners' },
-    filename = {
-      ['.clangd'] = 'yaml',
-      [vim.fn.expand('~/.spacemacs')] = 'lisp',
-    },
-  })
+  if vim.filetype then
+    vim.filetype.add({
+      extension = { el = 'lisp', h = 'c', org = 'org', sh = 'bash' },
+      pattern = { ['.*/hypr/.*%.conf'] = 'hyprlang', ['.*/%.github/CODEOWNERS'] = 'codeowners' },
+      filename = { ['.clangd'] = 'yaml', [vim.fn.expand('~/.spacemacs')] = 'lisp' },
+    })
+  end
 end
 
 return M

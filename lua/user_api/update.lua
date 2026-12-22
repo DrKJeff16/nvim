@@ -6,8 +6,7 @@ local validate = require('user_api.check').validate
 ---@class User.Update
 local M = {}
 
----@param verbose boolean
----@overload fun()
+---@param verbose? boolean
 function M.update(verbose)
   validate({ verbose = { verbose, { 'boolean', 'nil' }, true } })
   if verbose == nil then
@@ -66,8 +65,7 @@ function M.update(verbose)
   end)
 end
 
----@param verbose boolean
----@overload fun()
+---@param verbose? boolean
 function M.setup(verbose)
   validate({ verbose = { verbose, { 'boolean', 'nil' }, true } })
   if verbose == nil then

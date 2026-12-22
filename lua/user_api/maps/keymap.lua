@@ -46,12 +46,11 @@
 ---@alias KeyMapModeDicts table<'n'|'i'|'v'|'t'|'o'|'x'|'V', KeyMapTbl[]>
 
 ---@param mode MapModes
----@return (fun(lhs: string, rhs: string|function))|(fun(lhs: string, rhs: string|function, opts: vim.keymap.set.Opts))
+---@return fun(lhs: string, rhs: string|function, opts?: vim.keymap.set.Opts)
 local function variant(mode)
   ---@param lhs string
   ---@param rhs string|function
-  ---@param opts vim.keymap.set.Opts
-  ---@overload fun(lhs: string, rhs: string|function)
+  ---@param opts? vim.keymap.set.Opts
   return function(lhs, rhs, opts)
     vim.keymap.set(mode, lhs, rhs, opts or {})
   end

@@ -102,9 +102,8 @@ local function validate_opts(T)
   return T
 end
 
----@param T User.Maps.Opts|User.Maps.DescOpts
+---@param T? User.Maps.Opts|User.Maps.DescOpts
 ---@return User.Maps.Opts new_object
----@overload fun(): new_object: User.Maps.Opts
 function M.new(T)
   local obj = validate_opts(T)
   setmetatable(obj, M)

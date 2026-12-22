@@ -12,9 +12,8 @@ local function get(t, k, fallback)
 end
 
 ---@param path string
----@param mod string
+---@param mod? string
 ---@return string stripped
----@overload fun(path: string): stripped: string
 local function strip_slash(path, mod)
   require('user_api.check.exists').validate({
     path = { path, { 'string' } },

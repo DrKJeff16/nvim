@@ -1,3 +1,8 @@
+---@class User.NeovideSetup
+---@field setup_opts? table
+---@field transparent? boolean
+---@field verbose? boolean
+
 ---Helper function for transparency formatting.
 --- ---
 ---@return string alpha_str
@@ -62,13 +67,9 @@ function M.check()
   return require('user_api.check.exists').executable('neovide') and vim.g.neovide or false
 end
 
----@param opacity number
----@param transparency number
----@param bg string
----@overload fun()
----@overload fun(opacity: number)
----@overload fun(opacity: number, transparency: number)
----@overload fun(opacity: number, transparency: nil, bg: string)
+---@param opacity? number
+---@param transparency? number
+---@param bg? string
 local function set_transparency(opacity, transparency, bg)
   require('user_api.check').validate({
     opacity = { opacity, { 'number', 'nil' }, true },
@@ -127,31 +128,19 @@ function M.setup_maps()
   end
 end
 
----@param T table
----@param transparent boolean
----@param verbose boolean
----@overload fun()
----@overload fun(T: table)
----@overload fun(T: table, transparent: boolean)
----@overload fun(T: nil, transparent: boolean)
----@overload fun(T: table, transparent: nil, verbose: boolean)
----@overload fun(T: nil, transparent: boolean, verbose: boolean)
-function M.setup(T, transparent, verbose)
-  require('user_api.check').validate({
-    T = { T, { 'table', 'nil' }, true },
-    transparent = { transparent, { 'boolean', 'nil' }, true },
-    verbose = { verbose, { 'boolean', 'nil' }, true },
-  })
+---@param opts? User.NeovideSetup
+function M.setup(opts)
+  require('user_api.check').validate({ opts = { opts, { 'table', 'nil' }, true } })
   if not M.check() then
     return
   end
 
-  T = T or {}
-  if transparent == nil then
-    transparent = false
+  opts = opts or {}
+  if opts.transparent == nil then
+    opts.transparent = false
   end
-  if verbose == nil then
-    verbose = false
+  if opts.verbose == nil then
+    opts.verbose = false
   end
 
   local Defaults = M.get_defaults()
@@ -160,11 +149,11 @@ function M.setup(T, transparent, verbose)
   end
 
   g_opts = {}
-  T = vim.tbl_deep_extend('keep', T, Defaults.g)
+  opts.setup_opts = vim.tbl_deep_extend('keep', opts.setup_opts or {}, Defaults.g)
 
-  parse_g_opts(T, 'neovide_')
+  parse_g_opts(opts.setup_opts, 'neovide_')
 
-  if transparent then
+  if opts.transparent then
     set_transparency()
   end
 
@@ -183,7 +172,7 @@ function M.setup(T, transparent, verbose)
     vim.g[k] = v
   end
 
-  if verbose then
+  if opts.verbose then
     vim.notify(vim.inspect(g_opts), vim.log.levels.INFO)
   end
   M.setup_maps()

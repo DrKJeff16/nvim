@@ -10,8 +10,7 @@ local M = {}
 
 ---@param name string The highlight group
 ---@param opts vim.api.keyset.highlight The highlight options
----@param ns integer The highlighting namespace
----@overload fun(name: string, opts: vim.api.keyset.highlight)
+---@param ns? integer The highlighting namespace
 function M.hl(name, opts, ns)
   validate({
     name = { name, { 'string' } },
@@ -35,8 +34,7 @@ end
 ---See more at `:h nvim_set_hl`.
 --- ---
 ---@param A HlPair[] The array of `HlPair` objects
----@param ns integer
----@overload fun(A: HlPair[])
+---@param ns? integer
 function M.hl_from_arr(A, ns)
   validate({
     A = { A, { 'table' } },
@@ -66,8 +64,7 @@ end
 ---To know what options are valid try `:h nvim_set_hl`.
 --- ---
 ---@param D HlDict
----@param ns integer
----@overload fun(D: HlDict)
+---@param ns? integer
 function M.hl_from_dict(D, ns)
   validate({
     D = { D, { 'table' } },

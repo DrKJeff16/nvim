@@ -40,8 +40,7 @@ function O:start()
   end
 end
 
----@param force boolean
----@overload fun(self: SpinnerObj)
+---@param force? boolean
 function O:stop(force)
   if has_spinner() then
     validate({ force = { force, { 'boolean', 'nil' }, true } })

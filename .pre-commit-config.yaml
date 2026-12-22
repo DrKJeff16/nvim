@@ -2,6 +2,8 @@ repos:
   - repo: https://github.com/Lucas-C/pre-commit-hooks
     rev: v1.5.6
     hooks:
+      - id: end-of-file-fixer
+        verbose: true
       - id: remove-crlf
         verbose: true
       - id: forbid-crlf
@@ -22,4 +24,4 @@ repos:
         types:
           - lua
         verbose: true
-# vim: set ts=2 sts=2 sw=2 et ai si sta:
+        # vim: set ts=2 sts=2 sw=2 et ai si sta:

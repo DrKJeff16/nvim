@@ -34,9 +34,8 @@ local function wincmd(cmd)
   end
 end
 
----@param force boolean
+---@param force? boolean
 ---@return function op
----@overload fun(): op: function
 local function delete_file(force)
   validate({ force = { force, { 'boolean', 'nil' }, true } })
   if force == nil then
@@ -122,8 +121,7 @@ local function gen_checkhealth(check)
   end
 end
 
----@param vertical boolean
----@overload fun()
+---@param vertical? boolean
 local function gen_fun_blank(vertical)
   validate({ vertical = { vertical, { 'boolean', 'nil' }, true } })
   if vertical == nil then
@@ -143,8 +141,7 @@ local function gen_fun_blank(vertical)
   end
 end
 
----@param force boolean
----@overload fun()
+---@param force? boolean
 local function buf_del(force)
   validate({ force = { force, { 'boolean', 'nil' }, true } })
   if force == nil then
@@ -353,11 +350,8 @@ end
 ---Set both the `<leader>` and `<localleader>` keys.
 --- ---
 ---@param leader string `<leader>` key string (defaults to `<Space>`)
----@param local_leader string `<localleader>` string (defaults to `<Space>`)
----@param force boolean Force leader switch (defaults to `false`)
----@overload fun(leader: string)
----@overload fun(leader: string, local_leader: string)
----@overload fun(leader: string, local_leader: nil, force: boolean)
+---@param local_leader? string `<localleader>` string (defaults to `<Space>`)
+---@param force? boolean Force leader switch (defaults to `false`)
 function M.set_leader(leader, local_leader, force)
   validate({
     leader = { leader, { 'string' } },
@@ -410,9 +404,8 @@ function M.set_leader(leader, local_leader, force)
 end
 
 ---@param K User.Keymaps.Delete
----@param bufnr integer
+---@param bufnr? integer
 ---@return User.Keymaps.Delete|nil|? deleted_keys
----@overload fun(K: User.Keymaps.Delete): deleted_keys: User.Keymaps.Delete|nil|?
 function M.delete(K, bufnr)
   validate({
     K = { K, { 'table' } },
@@ -435,8 +428,7 @@ function M.delete(K, bufnr)
 end
 
 ---@param new_keys AllModeMaps
----@param opts { bufnr?: integer, defaults?: boolean }
----@overload fun(new_keys: AllModeMaps)
+---@param opts? { bufnr?: integer, defaults?: boolean }
 function M.set(new_keys, opts)
   validate({
     new_keys = { new_keys, { 'table' } },

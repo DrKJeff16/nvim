@@ -15,8 +15,7 @@ local validate = require('user_api.check').validate
 ---@class User.Util.Autocmd
 local M = {}
 
----@overload fun(names: string): augroups: table<string, integer>
----@overload fun(names: string, clear: boolean): augroups: table<string, integer>
+---@overload fun(names: string, clear?: boolean): augroups: table<string, integer>
 ---@overload fun(names: { [1]: string, [2]?: boolean }[]): augroups: table<string, integer>
 function M.gen_augroups(names, clear)
   validate({
