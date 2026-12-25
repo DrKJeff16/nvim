@@ -163,7 +163,10 @@ local commands = { ---@type table<string, User.Commands.CmdSpec>
   },
 }
 
----@overload fun(name_or_cmds: string, cmd: fun(ctx: vim.api.keyset.create_user_command.command_args), opts?: vim.api.keyset.user_command, verbose?: boolean)
+---@param name_or_cmds string
+---@param cmd fun(ctx: vim.api.keyset.create_user_command.command_args)
+---@param opts? vim.api.keyset.user_command
+---@param verbose? boolean
 ---@overload fun(name_or_cmds: table<string, User.Commands.AddCommandSpec>)
 function M.add_command(name_or_cmds, cmd, opts, verbose)
   validate({ name_or_cmds = { name_or_cmds, { 'string', 'table' } } })
