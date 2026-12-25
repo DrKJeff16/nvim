@@ -47,7 +47,7 @@ setmetatable(M, {
     end
 
     ---@cast k string
-    if User.check.module('config.lsp.' .. k) then
+    if User.check.module('config.lsp.' .. k) and k ~= 'init' then
       return get(self, k, require('config.lsp.' .. k))
     end
   end,
