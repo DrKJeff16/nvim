@@ -1,3 +1,7 @@
 ---@module 'lazy'
-return { 'justinmk/guh.nvim', version = false } ---@type LazySpec
+return { ---@type LazySpec
+  'justinmk/guh.nvim',
+  event = 'VeryLazy',
+  version = false,
+}
 -- vim: set ts=2 sts=2 sw=2 et ai si sta:

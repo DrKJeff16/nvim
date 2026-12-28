@@ -1,41 +1,35 @@
 ---@module 'lazy'
 return { ---@type LazySpec
   'folke/zen-mode.nvim',
+  cmd = 'ZenMode',
   version = false,
-  event = 'VeryLazy',
   cond = not require('user_api').check.in_console(),
   config = function()
     require('zen-mode').setup({
+      plugins = {
+        alacritty = { enabled = true },
+        gitsigns = { enabled = false },
+        kitty = { enabled = true, font = '+2' },
+        options = { enabled = true, laststatus = 0, ruler = false, showcmd = false, showtabline = 0 },
+        tmux = { enabled = false },
+        todo = { enabled = true },
+        twilight = { enabled = true },
+        wezterm = { enabled = true, font = '+4' },
+      },
       window = {
         backdrop = 1,
-        width = 0.9,
         height = 0.95,
         options = {
-          signcolumn = 'no',
-          number = false,
-          cursorline = true,
           cursorcolumn = false,
+          cursorline = true,
           foldcolumn = '0',
           foldmethod = 'manual',
           list = false,
+          number = false,
+          signcolumn = 'no',
           wrap = true,
         },
-      },
-      plugins = {
-        options = {
-          enabled = true,
-          ruler = false,
-          showcmd = false,
-          laststatus = 0,
-          showtabline = 0,
-        },
-        twilight = { enabled = true },
-        gitsigns = { enabled = false },
-        tmux = { enabled = false },
-        todo = { enabled = true },
-        kitty = { enabled = true, font = '+2' },
-        alacritty = { enabled = true },
-        wezterm = { enabled = true, font = '+4' },
+        width = 0.9,
       },
     })
 

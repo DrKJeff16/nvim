@@ -248,7 +248,7 @@ Config('lazy', {
   which_key = true,
   window_picker = false,
   yanky = false,
-  zen_mode = false,
+  zen_mode = true,
 })
 
 User.config.keymaps.set({

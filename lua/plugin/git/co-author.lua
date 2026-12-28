@@ -1,8 +1,8 @@
 ---@module 'lazy'
 return { ---@type LazySpec
   '2kabhishek/co-author.nvim',
-  version = false,
   ft = { 'gitcommit', 'gitrebase' },
+  version = false,
   dependencies = { 'folke/snacks.nvim' },
   config = function()
     local desc = require('user_api').maps.desc

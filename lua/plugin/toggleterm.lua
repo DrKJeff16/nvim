@@ -11,39 +11,41 @@ end
 
 ---@param ev vim.api.keyset.create_autocmd.callback_args
 local function set_terminal_keys(ev)
-  if not ev then
-    return
+  if ev then
+    local desc = require('user_api').maps.desc
+    require('user_api').config.keymaps.set({
+      t = {
+        ['<C-e>'] = { '<C-\\><C-n>', desc('Escape Terminal', { buf = ev.buf }) },
+        ['<C-h>'] = { wincmd('h'), desc('Goto Left Window', { buf = ev.buf }) },
+        ['<C-j>'] = { wincmd('j'), desc('Goto Down Window', { buf = ev.buf }) },
+        ['<C-k>'] = { wincmd('k'), desc('Goto Up Window', { buf = ev.buf }) },
+        ['<C-l>'] = { wincmd('l'), desc('Goto Right Window', { buf = ev.buf }) },
+        ['<C-w>'] = { '<C-\\><C-n><C-w>w', desc('Switch Window', { buf = ev.buf }) },
+        ['<Esc>'] = { '<C-\\><C-n>', desc('Escape Terminal', { buf = ev.buf }) },
+      },
+    }, { bufnr = ev.buf })
   end
-  local bufnr = ev.buf
-  local desc = require('user_api').maps.desc
-  require('user_api').config.keymaps.set({
-    t = {
-      ['<C-e>'] = { '<C-\\><C-n>', desc('Escape Terminal', { buf = bufnr }) },
-      ['<C-h>'] = { wincmd('h'), desc('Goto Left Window', { buf = bufnr }) },
-      ['<C-j>'] = { wincmd('j'), desc('Goto Down Window', { buf = bufnr }) },
-      ['<C-k>'] = { wincmd('k'), desc('Goto Up Window', { buf = bufnr }) },
-      ['<C-l>'] = { wincmd('l'), desc('Goto Right Window', { buf = bufnr }) },
-      ['<C-w>'] = { '<C-\\><C-n><C-w>w', desc('Switch Window', { buf = bufnr }) },
-      ['<Esc>'] = { '<C-\\><C-n>', desc('Escape Terminal', { buf = bufnr }) },
-    },
-  }, { bufnr = bufnr })
 end
 
 return { ---@type LazySpec
   'DrKJeff16/toggleterm.nvim',
   dev = true,
   version = false,
-  enabled = not require('user_api').check.in_console(),
+  cond = not require('user_api').check.in_console(),
+  init = function()
+    vim.o.hidden = true
+  end,
   config = function()
     require('toggleterm').setup({
       auto_scroll = true,
       autochdir = true,
+      clear_env = false,
       close_on_exit = true,
       direction = 'float',
       float_opts = { border = 'curved', title_pos = 'center', winblend = 3, zindex = 100 },
       hide_numbers = true,
       highlights = {
-        FloatBorder = { guifg = '#c5c7a1', guibg = '#21443d' },
+        FloatBorder = { guibg = '#21443d', guifg = '#c5c7a1' },
         Normal = { guibg = '#291d3f' },
         NormalFloat = { link = 'Normal' },
       },
@@ -52,6 +54,7 @@ return { ---@type LazySpec
       opts = { border = 'rounded', title_pos = 'center', width = math.floor(vim.o.columns * 0.85) },
       persist_mode = true,
       persist_size = true,
+      responsiveness = { horizontal_breakpoint = 135 },
       shade_filetypes = {},
       shade_terminals = true,
       shading_factor = -30,
@@ -62,6 +65,7 @@ return { ---@type LazySpec
       end,
       start_in_insert = true,
       terminal_mappings = true,
+      title_pos = 'center',
       winbar = {
         enabled = true,
         name_formatter = function(term) ---@param term Terminal
@@ -70,13 +74,26 @@ return { ---@type LazySpec
       },
     })
 
-    local group = vim.api.nvim_create_augroup('ToggleTerm.Hooks', { clear = true })
-    require('user_api').util.autocmd.au_from_dict({ TermOpen = { group = group, callback = set_terminal_keys } })
-
     local desc = require('user_api').maps.desc
-    local map = { ['<A-t>'] = { ':exe v:count1 . "ToggleTerm"<CR>', desc('Toggleterm') } }
-    local i_map = { ['<A-t>'] = { '<Esc>:exe v:count1 . "ToggleTerm"<CR>', desc('Toggleterm') } }
-    require('user_api').config.keymaps.set({ n = map, i = i_map, t = map })
+    local group = vim.api.nvim_create_augroup('ToggleTerm.Hooks', { clear = true })
+    require('user_api').util.autocmd.au_from_dict({
+      TermEnter = {
+        group = group,
+        pattern = 'term://*toggleterm#*',
+        callback = function(ev)
+          set_terminal_keys(ev)
+          require('user_api').config.keymaps.set({
+            t = { ['<A-t>'] = { [[<CMD>exe v:count1 . "ToggleTerm"<CR>]], desc('Toggleterm') } },
+          })
+        end,
+      },
+      TermOpen = { group = group, callback = set_terminal_keys },
+    })
+
+    require('user_api').config.keymaps.set({
+      i = { ['<A-t>'] = { [[<Esc><CMD>exe v:count1 . "ToggleTerm"<CR>]], desc('Toggleterm') } },
+      n = { ['<A-t>'] = { [[<CMD>exe v:count1 . "ToggleTerm"<CR>]], desc('Toggleterm') } },
+    })
   end,
 }
 -- vim: set ts=2 sts=2 sw=2 et ai si sta:

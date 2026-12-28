@@ -1,6 +1,7 @@
 ---@module 'lazy'
 return { ---@type LazySpec
   'comatory/gh-co.nvim',
+  event = 'VeryLazy',
   version = false,
   config = function()
     require('user_api').config.keymaps.set({

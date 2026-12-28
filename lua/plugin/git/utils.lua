@@ -2,6 +2,7 @@
 return { ---@type LazySpec
   'BibekBhusal0/nvim-git-utils',
   dev = true,
+  event = 'VeryLazy',
   version = false,
   dependencies = { 'MunifTanjim/nui.nvim', 'nvim-telescope/telescope.nvim', 'sindrets/diffview.nvim' },
   cond = require('user_api').check.executable('git'),

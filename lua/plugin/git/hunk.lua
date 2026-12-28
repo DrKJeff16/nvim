@@ -2,8 +2,8 @@
 return { ---@type LazySpec
   'julienvincent/hunk.nvim',
   dev = true,
-  version = false,
   cmd = 'DiffEditor',
+  version = false,
   config = function()
     require('hunk').setup()
   end,

@@ -1,11 +1,26 @@
 ---@module 'lazy'
 return { ---@type LazySpec
   'lewis6991/gitsigns.nvim',
+  event = 'VeryLazy',
   version = false,
   cond = require('user_api').check.executable('git'),
   config = function()
     local GS = require('gitsigns')
     GS.setup({
+      attach_to_untracked = true,
+      auto_attach = true,
+      current_line_blame = true,
+      current_line_blame_formatter = '<author>, <author_time:%Y-%m-%d> - <summary>',
+      current_line_blame_opts = {
+        delay = 1250,
+        ignore_whitespace = false,
+        virt_text = false,
+        virt_text_pos = 'overlay',
+        virt_text_priority = 3,
+      },
+      linehl = false,
+      max_file_length = 40000,
+      numhl = vim.o.number,
       on_attach = function(bufnr) ---@param bufnr? integer
         local desc = require('user_api').maps.desc
         require('user_api').config.keymaps.set({
@@ -16,20 +31,20 @@ return { ---@type LazySpec
             ['<leader>Gh]'] = {
               function()
                 if vim.wo[vim.api.nvim_get_current_win()].diff then
-                  vim.cmd.normal({ ']c', bang = true })
-                  return
+                  vim.cmd.normal({ args = { ']c' }, bang = true })
+                else
+                  GS.nav_hunk('next')
                 end
-                GS.nav_hunk('next')
               end,
               desc('Next Hunk'),
             },
             ['<leader>Gh['] = {
               function()
                 if vim.wo[vim.api.nvim_get_current_win()].diff then
-                  vim.cmd.normal({ '[c', bang = true })
-                  return
+                  vim.cmd.normal({ args = { '[c' }, bang = true })
+                else
+                  GS.nav_hunk('prev')
                 end
-                GS.nav_hunk('prev')
               end,
               desc('Previous Hunk'),
             },
@@ -69,43 +84,29 @@ return { ---@type LazySpec
           x = { ih = { ':<C-U>Gitsigns select_hunk<CR>' } },
         }, { bufnr = bufnr })
       end,
+      preview_config = { border = 'rounded', relative = 'cursor', style = 'minimal' },
+      sign_priority = 4,
+      signcolumn = vim.o.signcolumn == 'yes',
       signs = {
         add = { text = '+' },
         change = { text = '┃' },
+        changedelete = { text = '~' },
         delete = { text = '-' },
         topdelete = { text = '‾' },
-        changedelete = { text = '~' },
         untracked = { text = '┆' },
       },
       signs_staged = {
         add = { text = '+' },
         change = { text = '┃' },
+        changedelete = { text = '~' },
         delete = { text = '-' },
         topdelete = { text = '‾' },
-        changedelete = { text = '~' },
         untracked = { text = '┆' },
       },
       signs_staged_enable = true,
-      signcolumn = vim.o.signcolumn == 'yes',
-      numhl = vim.o.number,
-      linehl = false,
-      word_diff = false,
-      watch_gitdir = { follow_files = true },
-      auto_attach = true,
-      attach_to_untracked = true,
-      current_line_blame = true,
-      current_line_blame_opts = {
-        virt_text = false,
-        virt_text_pos = 'overlay', ---@type 'eol'|'overlay'|'right_align'
-        delay = 1250,
-        ignore_whitespace = false,
-        virt_text_priority = 3,
-      },
-      current_line_blame_formatter = '<author>, <author_time:%Y-%m-%d> - <summary>',
-      sign_priority = 4,
       update_debounce = 100,
-      max_file_length = 40000,
-      preview_config = { border = 'rounded', style = 'minimal', relative = 'cursor' },
+      watch_gitdir = { follow_files = true },
+      word_diff = false,
     })
   end,
 }

@@ -5,7 +5,7 @@ return { ---@type LazySpec
   event = 'VeryLazy',
   version = false,
   cond = not require('user_api').check.in_console() and require('user_api').check.executable('tree-sitter'),
-  dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim' },
+  dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.icons' },
   config = function()
     require('render-markdown').setup({
       anti_conceal = {
@@ -109,8 +109,8 @@ return { ---@type LazySpec
           rendered = '󰀪 Warning',
         },
       },
-      completions = { lsp = { enabled = true } },
-      debounce = 100,
+      completions = { blink = { enabled = true }, lsp = { enabled = true } },
+      debounce = 200,
       enabled = true,
       file_types = { 'markdown', 'ipynb' },
       indent = {
@@ -126,10 +126,12 @@ return { ---@type LazySpec
       injections = {
         gitcommit = {
           enabled = true,
-          query = [[((message) @injection.content
-        (#set! injection.combined)
-        (#set! injection.include-children)
-        (#set! injection.language "markdown"))]],
+          query = [[
+                ((message) @injection.content
+                    (#set! injection.combined)
+                    (#set! injection.include-children)
+                    (#set! injection.language "markdown"))
+            ]],
         },
       },
       link = {
