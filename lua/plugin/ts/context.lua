@@ -1,27 +1,30 @@
 ---@module 'lazy'
 return { ---@type LazySpec
   'nvim-treesitter/nvim-treesitter-context',
+  event = 'BufReadPre',
+  version = false,
+  dependencies = { 'nvim-treesitter/nvim-treesitter' },
   cond = not require('user_api').check.in_console() and require('user_api').check.executable('tree-sitter'),
   config = function()
     local Context = require('treesitter-context')
     Context.setup({
       enable = true,
-      multiwindow = true,
+      line_numbers = true,
       max_lines = 0,
       min_window_height = 0,
-      line_numbers = true,
-      multiline_threshold = 20,
-      trim_scope = 'outer',
       mode = 'cursor',
+      multiline_threshold = 20,
+      multiwindow = true,
+      trim_scope = 'outer',
       zindex = 20,
     })
 
     require('user_api').highlight.hl_from_dict({
-      TreesitterContextBottom = { underline = true, sp = 'Grey' },
-      TreesitterContextLineNumberBottom = { underline = true, sp = 'Grey' },
-      TreesitterContextLineNumber = { link = 'LineNr' },
-      TreesitterContextSeparator = { link = 'FloatBorder' },
       TreesitterContext = { link = 'NormalFloat' },
+      TreesitterContextBottom = { underline = true, sp = 'Grey' },
+      TreesitterContextLineNumber = { link = 'LineNr' },
+      TreesitterContextLineNumberBottom = { underline = true, sp = 'Grey' },
+      TreesitterContextSeparator = { link = 'FloatBorder' },
     })
 
     local desc = require('user_api').maps.desc
@@ -37,8 +40,7 @@ return { ---@type LazySpec
         ['<leader>Ct'] = {
           function()
             Context.toggle()
-            local msg = Context.enabled() and 'Enabled' or 'Disabled'
-            vim.notify(('%s TS Context'):format(msg))
+            vim.notify(('%s TS Context'):format(Context.enabled() and 'Enabled' or 'Disabled'), vim.log.levels.INFO)
           end,
           desc('Toggle Context'),
         },

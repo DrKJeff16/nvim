@@ -5,7 +5,7 @@ local ORG_PFX = vim.fn.expand('~/.org')
 return { ---@type LazySpec[]
   {
     'nvim-orgmode/orgmode',
-    ft = { 'org' },
+    ft = 'org',
     version = false,
     config = function()
       require('orgmode').setup({
@@ -32,9 +32,10 @@ return { ---@type LazySpec[]
   },
   {
     'kristijanhusak/org-lsp',
-    event = 'VeryLazy',
+    ft = 'org',
     version = false,
     build = ':OrgLspDownload',
+    dependencies = { 'nvim-orgmode/orgmode' },
     config = function()
       require('org-lsp').setup({
         calendar_win_mode = 'cursor',

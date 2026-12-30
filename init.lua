@@ -1,4 +1,3 @@
-local INFO = vim.log.levels.INFO
 local User = require('user_api')
 
 ---@param ... any
@@ -16,7 +15,7 @@ function _G.notify_inspect(...)
 
     txt = ('%s%s%s'):format(txt, i == 1 and '' or '\n', selection)
   end
-  vim.notify(txt, INFO)
+  vim.notify(txt, vim.log.levels.INFO)
 end
 
 vim.g.loaded_perl_provider = 0

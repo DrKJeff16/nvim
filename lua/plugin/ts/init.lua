@@ -156,6 +156,7 @@ end
 
 return { ---@type LazySpec
   'nvim-treesitter/nvim-treesitter',
+  event = 'VeryLazy',
   branch = 'main',
   build = ':TSUpdate',
   cond = require('user_api').check.executable('tree-sitter'),

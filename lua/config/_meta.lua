@@ -160,6 +160,7 @@
 ---@field toml? LazySpecImport
 ---@field triforce? LazySpecImport
 ---@field ts_autotag? LazySpecImport
+---@field ts_comments? LazySpecImport
 ---@field ts_commentstring? LazySpecImport
 ---@field ts_context? LazySpecImport
 ---@field ts_enable? LazySpecImport
@@ -335,6 +336,7 @@
 ---@field toml? boolean
 ---@field triforce? boolean
 ---@field ts_autotag? boolean
+---@field ts_comments? boolean
 ---@field ts_commentstring? boolean
 ---@field ts_context? boolean
 ---@field ts_enable? boolean

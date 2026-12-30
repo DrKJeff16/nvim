@@ -2,7 +2,7 @@
 return { ---@type LazySpec
   'NStefan002/screenkey.nvim',
   dev = true,
-  event = 'VeryLazy',
+  cmd = 'Screenkey',
   version = false,
   cond = not require('user_api').check.in_console(),
   config = function()

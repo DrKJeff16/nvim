@@ -2,9 +2,9 @@
 return { ---@type LazySpec
   'DrKJeff16/pipenv.nvim',
   dev = true,
+  cmd = 'Pipenv',
   version = false,
-  event = 'VeryLazy',
-  dependencies = { { 'wsdjeg/job.nvim', dev = true }, 'wsdjeg/picker.nvim', 'xieyonn/spinner.nvim' },
+  dependencies = { { 'wsdjeg/job.nvim', dev = true, lazy = true, version = false }, 'xieyonn/spinner.nvim' },
   cond = require('user_api').check.executable('pipenv'),
   config = function()
     require('pipenv').setup({

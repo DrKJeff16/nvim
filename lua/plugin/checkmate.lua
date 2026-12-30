@@ -6,6 +6,7 @@ return { ---@type LazySpec
   cond = not vim.g.vscode and true or false,
   config = function()
     require('checkmate').setup({
+      archive = { heading = { title = 'Archive', level = 2 }, newest_first = true, parent_spacing = 0 },
       default_list_marker = '-',
       enabled = true,
       enter_insert_after_new = true,
@@ -59,7 +60,59 @@ return { ---@type LazySpec
           rhs = '<cmd>Checkmate metadata jump_previous<CR>',
         },
       },
+      linter = { enabled = true },
       log = { level = 'warn', use_file = true },
+      metadata = {
+        done = {
+          aliases = { 'completed', 'finished' },
+          get_value = function()
+            return tostring(os.date('%m/%d/%y %H:%M'))
+          end,
+          key = '<leader><C-c>d',
+          on_add = function(todo_item)
+            require('checkmate').set_todo_item(todo_item, 'checked')
+          end,
+          on_remove = function(todo_item)
+            require('checkmate').set_todo_item(todo_item, 'unchecked')
+          end,
+          sort_order = 30,
+          style = { fg = '#96de7a' },
+        },
+        priority = {
+          choices = function()
+            return { 'low', 'medium', 'high' }
+          end,
+          get_value = function()
+            return 'medium'
+          end,
+          jump_to_on_insert = 'value',
+          key = '<leader><C-c>p',
+          select_on_insert = true,
+          sort_order = 10,
+          style = function(context)
+            local value = context.value:lower()
+            if value == 'high' then
+              return { fg = '#ff5555', bold = true }
+            end
+            if value == 'medium' then
+              return { fg = '#ffb86c' }
+            end
+            if value == 'low' then
+              return { fg = '#8be9fd' }
+            end
+            return { fg = '#8be9fd' }
+          end,
+        },
+        started = {
+          aliases = { 'init' },
+          key = '<leader><C-c>s',
+          get_value = function()
+            return tostring(os.date('%m/%d/%y %H:%M'))
+          end,
+          sort_order = 20,
+          style = { fg = '#9fd6d5' },
+        },
+      },
       notify = true,
       show_todo_count = true,
       smart_toggle = {
@@ -75,59 +128,6 @@ return { ---@type LazySpec
       todo_count_recursive = true,
       todo_states = { unchecked = { marker = '□', order = 1 }, checked = { marker = '✔', order = 2 } },
       use_metadata_keymaps = true,
-      metadata = {
-        priority = {
-          style = function(context)
-            local value = context.value:lower()
-            if value == 'high' then
-              return { fg = '#ff5555', bold = true }
-            end
-            if value == 'medium' then
-              return { fg = '#ffb86c' }
-            end
-            if value == 'low' then
-              return { fg = '#8be9fd' }
-            end
-            return { fg = '#8be9fd' }
-          end,
-          get_value = function()
-            return 'medium'
-          end,
-          choices = function()
-            return { 'low', 'medium', 'high' }
-          end,
-          key = '<leader><C-c>p',
-          sort_order = 10,
-          jump_to_on_insert = 'value',
-          select_on_insert = true,
-        },
-        started = {
-          aliases = { 'init' },
-          style = { fg = '#9fd6d5' },
-          get_value = function()
-            return tostring(os.date('%m/%d/%y %H:%M'))
-          end,
-          key = '<leader><C-c>s',
-          sort_order = 20,
-        },
-        done = {
-          aliases = { 'completed', 'finished' },
-          style = { fg = '#96de7a' },
-          get_value = function()
-            return tostring(os.date('%m/%d/%y %H:%M'))
-          end,
-          key = '<leader><C-c>d',
-          on_add = function(todo_item)
-            require('checkmate').set_todo_item(todo_item, 'checked')
-          end,
-          on_remove = function(todo_item)
-            require('checkmate').set_todo_item(todo_item, 'unchecked')
-          end,
-          sort_order = 30,
-        },
-      },
-      archive = { heading = { title = 'Archive', level = 2 }, newest_first = true, parent_spacing = 0 },
-      linter = { enabled = true },
     })
   end,
 }

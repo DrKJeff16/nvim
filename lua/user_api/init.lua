@@ -1,11 +1,10 @@
-local Util = require('user_api.util')
-
 ---@generic T: table, F
 ---@param t T
 ---@param k any
 ---@param fallback F
 ---@return F fallback
 local function get(t, k, fallback)
+  local Util = require('user_api.util')
   return Util.get(t, k, function()
     return Util.rawset(t, k, fallback)
   end, true)
@@ -64,7 +63,7 @@ local M = {}
 
 setmetatable(M, {
   __index = function(self, k) ---@param self UserAPI
-    local raw = Util.get(self, k)
+    local raw = require('user_api.util').get(self, k)
     if raw ~= nil then
       return raw
     end
@@ -74,7 +73,7 @@ setmetatable(M, {
     end
 
     ---@cast k string
-    if require('user_api.check').module('user_api.' .. k) then
+    if require('user_api.check').module('user_api.' .. k) and k ~= 'init' then
       return get(self, k, require('user_api.' .. k))
     end
   end,
@@ -117,8 +116,8 @@ function M.setup(commands, verbose)
   if vim.filetype then
     vim.filetype.add({
       extension = { el = 'lisp', h = 'c', org = 'org', sh = 'bash' },
-      pattern = { ['.*/hypr/.*%.conf'] = 'hyprlang', ['.*/%.github/CODEOWNERS'] = 'codeowners' },
       filename = { ['.clangd'] = 'yaml', [vim.fn.expand('~/.spacemacs')] = 'lisp' },
+      pattern = { ['.*/hypr/.*%.conf'] = 'hyprlang', ['.*/%.github/CODEOWNERS'] = 'codeowners' },
     })
   end
 end

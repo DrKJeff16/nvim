@@ -2,8 +2,8 @@
 return { ---@type LazySpec
   'xieyonn/spinner.nvim',
   dev = true,
+  lazy = true,
   version = false,
-  event = 'VeryLazy',
   dependencies = {},
   config = function()
     require('spinner').setup({

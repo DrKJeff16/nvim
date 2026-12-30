@@ -1,6 +1,7 @@
 ---@module 'lazy'
 return { ---@type LazySpec
   'saghen/blink.indent',
+  event = 'BufReadPre',
   version = false,
   cond = not require('user_api').check.in_console(),
   config = function()

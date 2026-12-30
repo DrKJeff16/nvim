@@ -1,6 +1,7 @@
 ---@module 'lazy'
 return { ---@type LazySpec
   'RRethy/nvim-treesitter-endwise',
+  event = 'InsertEnter',
   version = false,
   dependencies = { 'nvim-treesitter/nvim-treesitter' },
   cond = require('user_api').check.executable('tree-sitter'),

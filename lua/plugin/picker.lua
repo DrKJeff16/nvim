@@ -4,7 +4,7 @@ return { ---@type LazySpec
   dev = true,
   event = 'VeryLazy',
   version = false,
-  dependencies = { { 'wsdjeg/job.nvim', dev = true } },
+  dependencies = { { 'wsdjeg/job.nvim', dev = true, lazy = true, version = false } },
   config = function()
     require('picker').setup({
       filter = { ignorecase = false, matcher = 'fzy' },
